@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.2.32317.152
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Build", "Build\Build.csproj", "{5930652A-279B-4642-8AB9-B83D5E9B49CA}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{72671729-D322-4EAC-9EBB-E48C00F38625}"
+	ProjectSection(SolutionItems) = preProject
+		Build\Build.Properties.cs = Build\Build.Properties.cs
+		Readme.md = Readme.md
+	EndProjectSection
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AcadAPI", "NugetPack\AcadAPI.csproj", "{D54C186F-97DF-43FD-BBA2-8FF731A3ACAC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5930652A-279B-4642-8AB9-B83D5E9B49CA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5930652A-279B-4642-8AB9-B83D5E9B49CA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5930652A-279B-4642-8AB9-B83D5E9B49CA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D54C186F-97DF-43FD-BBA2-8FF731A3ACAC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D54C186F-97DF-43FD-BBA2-8FF731A3ACAC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D54C186F-97DF-43FD-BBA2-8FF731A3ACAC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D54C186F-97DF-43FD-BBA2-8FF731A3ACAC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {ECB943A5-D981-40ED-A936-DD54145467B6}
+	EndGlobalSection
+EndGlobal
