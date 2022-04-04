@@ -2,12 +2,15 @@ partial class Build
 {
     readonly Dictionary<string, string> ProductFramework = new()
     {
+        {"2019", "net47"},
+        {"2020", "net47"},
+        {"2021", "net48"},
         {"2022", "net48"},
         {"2023", "net48"},
     };
 
     const string Product = "Acad";
-    const string PackVersion = "2023.0.0";
+    const string PackVersion = "2019.0.0";
     const string BuildConfiguration = "Release";
     const string ArtifactsFolder = "output";
 
