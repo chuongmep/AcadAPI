@@ -10,7 +10,7 @@ partial class Build
     };
 
     const string Product = "Acad";
-    const string PackVersion = "2019.0.0";
+    const string PackVersion = "2022.0.4";
     const string BuildConfiguration = "Release";
     const string ArtifactsFolder = "output";
 

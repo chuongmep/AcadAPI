@@ -58,4 +58,4 @@ Installation:
 <PackageReference Include="Nice3point.Revit.Api.RevitAPIIFC" Version="$(RevitVersion).*"/>
 ```
 
-nuke NugetPush --NugetApiKey oy2bdpgtbwtvcv4ax66al6qfytvwiv7unfd3qxed2b5wly
+nuke NugetPush --NugetApiKey oy2i6nuha44t6upuig3qmeu7abrcxwgebdma4adwlkx2qa
