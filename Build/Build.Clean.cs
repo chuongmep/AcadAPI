@@ -1,6 +1,4 @@
-﻿using static Nuke.Common.IO.FileSystemTasks;
-
-partial class Build
+﻿partial class Build
 {
     Target Cleaning => _ => _
         .Executes(() =>

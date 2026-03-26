@@ -12,16 +12,29 @@ partial class Build : NukeBuild
 
     List<string> GetConfigurations(params string[] startPatterns)
     {
-        var configurations = Solution.Configurations
-            .Select(pair => pair.Key)
+        // Read configurations from solution file
+        var solutionContent = File.ReadAllText(Solution.Path);
+        var configPattern = @"GlobalSection\(SolutionConfigurationPlatforms\) = preSolution\s+(.*?)\s+EndGlobalSection";
+        var match = System.Text.RegularExpressions.Regex.Match(solutionContent, configPattern, System.Text.RegularExpressions.RegexOptions.Singleline);
+        
+        if (!match.Success)
+            throw new Exception("Could not find solution configurations in .sln file");
+
+        var configurations = match.Groups[1].Value
+            .Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
+            .Select(line => line.Trim().Split('=')[0].Trim())
             .Where(s => startPatterns.Any(s.StartsWith))
             .Select(s =>
             {
                 var platformIndex = s.LastIndexOf('|');
-                return s.Remove(platformIndex);
+                return platformIndex > 0 ? s.Remove(platformIndex) : s;
             })
+            .Distinct()
             .ToList();
-        if (configurations.Count == 0) throw new Exception($"Can't find configurations in the solution by patterns: {string.Join(" | ", startPatterns)}.");
+            
+        if (configurations.Count == 0) 
+            throw new Exception($"Can't find configurations in the solution by patterns: {string.Join(" | ", startPatterns)}.");
+        
         return configurations;
     }
 }
