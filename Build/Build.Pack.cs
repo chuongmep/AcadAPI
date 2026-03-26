@@ -18,8 +18,7 @@ partial class Build
                         .SetProperty(nameof(PackVersion), PackVersion)
                         .SetProperty("LibraryName", library.NameWithoutExtension)
                         .SetProperty(nameof(ProductFramework), ProductFramework[PackVersion[..4]])
-                        .SetOutputDirectory(ArtifactsDirectory)
-                        .SetVerbosity(DotNetVerbosity.Minimal));
+                        .SetOutputDirectory(ArtifactsDirectory));
             });
         });
 }

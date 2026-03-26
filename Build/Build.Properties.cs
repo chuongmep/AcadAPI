@@ -9,10 +9,11 @@ partial class Build
         {"2023", "net48"},
         {"2024", "net48"},
         {"2025", "net8"},
+        {"2026", "net8"},
     };
 
     const string Product = "Acad";
-    const string PackVersion = "2025.0.0";
+    const string PackVersion = "2026.0.0";
     const string BuildConfiguration = "Release";
     const string ArtifactsFolder = "output";
 
