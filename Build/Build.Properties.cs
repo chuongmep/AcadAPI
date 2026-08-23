@@ -14,7 +14,8 @@ partial class Build
     };
 
     const string Product = "Acad";
-    const string PackVersion = "2027.0.0";
+    [Parameter("AutoCAD content version to pack, matching a folder under NugetPack/Content (e.g. 2020.0.0)")]
+    readonly string PackVersion = "2027.0.0";
     const string BuildConfiguration = "Release";
     const string ArtifactsFolder = "output";
 

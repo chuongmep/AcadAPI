@@ -20,7 +20,8 @@ partial class Build
                     DotNetNuGetPush(settings => settings
                         .SetTargetPath(package)
                         .SetSource(NugetApiUrl)
-                        .SetApiKey(NugetApiKey));
+                        .SetApiKey(NugetApiKey)
+                        .EnableSkipDuplicate());
                 });
         });
 }

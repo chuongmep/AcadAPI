@@ -3,7 +3,7 @@ using Nuke.Common.ProjectModel;
 
 partial class Build : NukeBuild
 {
-    readonly AbsolutePath ContentDirectory = RootDirectory / "NugetPack" / "Content" / PackVersion;
+    AbsolutePath ContentDirectory => RootDirectory / "NugetPack" / "Content" / PackVersion;
     readonly AbsolutePath ArtifactsDirectory = RootDirectory / ArtifactsFolder;
     [Solution] readonly Solution Solution;
     [GitRepository] readonly GitRepository GitRepository;
