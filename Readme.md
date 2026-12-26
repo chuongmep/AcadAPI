@@ -1,61 +1,79 @@
+# AutoCAD API NuGet packages
 
-# Libraries for Navisworks plugin development
+Reference assemblies for AutoCAD .NET plugin development, AutoCAD 2019 to 2027, with one NuGet package per assembly.
+You can build a plugin without installing AutoCAD or ObjectARX.
 
-This repository contains libraries for creating Revit add-in. All files are packed into separate Nuget packages for easy connection to your project. Only original files from the
-latest [Revit](https://www.autodesk.com/products/navisworks) installation image are used.
+> Unofficial project, not affiliated with Autodesk. The assemblies belong to Autodesk and are not covered by the MIT
+> license. See [THIRD-PARTY-NOTICES.md](https://github.com/chuongmep/AcadAPI/blob/master/THIRD-PARTY-NOTICES.md).
 
-Didn't find the library you need? Tell me
+## Packages
 
-## AdWindows
+| Package | Contents | Latest |
+|---|---|---|
+| [Chuongmep.Acad.Api.accoremgd](https://www.nuget.org/packages/Chuongmep.Acad.Api.accoremgd) | Application, documents, editor and command runtime | [![NuGet](https://img.shields.io/nuget/v/Chuongmep.Acad.Api.accoremgd)](https://www.nuget.org/packages/Chuongmep.Acad.Api.accoremgd) |
+| [Chuongmep.Acad.Api.acdbmgd](https://www.nuget.org/packages/Chuongmep.Acad.Api.acdbmgd) | Drawing database, entities and geometry | [![NuGet](https://img.shields.io/nuget/v/Chuongmep.Acad.Api.acdbmgd)](https://www.nuget.org/packages/Chuongmep.Acad.Api.acdbmgd) |
+| [Chuongmep.Acad.Api.acmgd](https://www.nuget.org/packages/Chuongmep.Acad.Api.acmgd) | AutoCAD desktop application and UI services | [![NuGet](https://img.shields.io/nuget/v/Chuongmep.Acad.Api.acmgd)](https://www.nuget.org/packages/Chuongmep.Acad.Api.acmgd) |
+| [Chuongmep.Acad.Api.AcCui](https://www.nuget.org/packages/Chuongmep.Acad.Api.AcCui) | Customization (CUI/CUIx) API | [![NuGet](https://img.shields.io/nuget/v/Chuongmep.Acad.Api.AcCui)](https://www.nuget.org/packages/Chuongmep.Acad.Api.AcCui) |
+| [Chuongmep.Acad.Api.AcWindows](https://www.nuget.org/packages/Chuongmep.Acad.Api.AcWindows) | AutoCAD windows, palettes and ribbon services (`RibbonServices`) | [![NuGet](https://img.shields.io/nuget/v/Chuongmep.Acad.Api.AcWindows)](https://www.nuget.org/packages/Chuongmep.Acad.Api.AcWindows) |
+| [Chuongmep.Acad.Api.AdWindows](https://www.nuget.org/packages/Chuongmep.Acad.Api.AdWindows) | Autodesk ribbon UI components | [![NuGet](https://img.shields.io/nuget/v/Chuongmep.Acad.Api.AdWindows)](https://www.nuget.org/packages/Chuongmep.Acad.Api.AdWindows) |
+| [Chuongmep.Acad.Api.Autodesk.AutoCAD.Interop](https://www.nuget.org/packages/Chuongmep.Acad.Api.Autodesk.AutoCAD.Interop) | COM interop, application | [![NuGet](https://img.shields.io/nuget/v/Chuongmep.Acad.Api.Autodesk.AutoCAD.Interop)](https://www.nuget.org/packages/Chuongmep.Acad.Api.Autodesk.AutoCAD.Interop) |
+| [Chuongmep.Acad.Api.Autodesk.AutoCAD.Interop.Common](https://www.nuget.org/packages/Chuongmep.Acad.Api.Autodesk.AutoCAD.Interop.Common) | COM interop, database objects | [![NuGet](https://img.shields.io/nuget/v/Chuongmep.Acad.Api.Autodesk.AutoCAD.Interop.Common)](https://www.nuget.org/packages/Chuongmep.Acad.Api.Autodesk.AutoCAD.Interop.Common) |
 
-<p align="left">
-  <a href="https://www.nuget.org/packages/Chuongmep.Revit.Api.AdWindows"><img src="https://img.shields.io/nuget/vpre/Nice3point.Revit.Api.AdWindows?style=for-the-badge"></a>
-  <a href="https://www.nuget.org/packages/Nice3point.Navis.Api.AdWindows"><img src="https://img.shields.io/nuget/dt/Nice3point.Revit.Api.AdWindows?style=for-the-badge"></a>
-</p>
+## Usage
 
-Installation:
+The major version of a package is the AutoCAD version:
 
-```text
-<PackageReference Include="Chuongmep.Navis.Api.AdWindows" Version="$(NavisVersion).*"/>
+```xml
+<PropertyGroup>
+  <AutoCADVersion>2026</AutoCADVersion>
+</PropertyGroup>
+
+<ItemGroup>
+  <PackageReference Include="Chuongmep.Acad.Api.accoremgd" Version="$(AutoCADVersion).*" />
+  <PackageReference Include="Chuongmep.Acad.Api.acdbmgd" Version="$(AutoCADVersion).*" />
+  <PackageReference Include="Chuongmep.Acad.Api.acmgd" Version="$(AutoCADVersion).*" />
+</ItemGroup>
 ```
 
-## RevitAPI
+The current packages contain compile-time references only, so the Autodesk assemblies are not copied to your output
+folder. AutoCAD provides them at run time.
 
-<p align="left">
-  <a href="https://www.nuget.org/packages/Nice3point.Revit.Api.RevitAPI"><img src="https://img.shields.io/nuget/vpre/Nice3point.Revit.Api.RevitAPI?style=for-the-badge"></a>
-  <a href="https://www.nuget.org/packages/Nice3point.Revit.Api.RevitAPI"><img src="https://img.shields.io/nuget/dt/Nice3point.Revit.Api.RevitAPI?style=for-the-badge"></a>
-</p>
+| AutoCAD | Package target framework |
+|---|---|
+| 2019, 2020 | `net47` |
+| 2021 to 2024 | `net48` |
+| 2025, 2026 | `net8.0` |
+| 2027 | `net10.0` |
 
-Installation:
+A minimal plugin is in [Sample](https://github.com/chuongmep/AcadAPI/tree/master/Sample).
 
-```text
-<PackageReference Include="Nice3point.Revit.Api.RevitAPI" Version="$(RevitVersion).*"/>
+## Build the packages
+
+Requires the .NET 10 SDK. `PackVersion` is the name of a folder under `NugetPack/Content`. The packages are written to
+`output`.
+
+```shell
+dotnet run --project Build/Build.csproj -- --PackVersion 2027.0.0
 ```
 
-## RevitAPIUI
+### Add or update a version
 
-<p align="left">
-  <a href="https://www.nuget.org/packages/Nice3point.Revit.Api.RevitAPIUI"><img src="https://img.shields.io/nuget/vpre/Nice3point.Revit.Api.RevitAPIUI?style=for-the-badge"></a>
-  <a href="https://www.nuget.org/packages/Nice3point.Revit.Api.RevitAPIUI"><img src="https://img.shields.io/nuget/dt/Nice3point.Revit.Api.RevitAPIUI?style=for-the-badge"></a>
-</p>
+1. Create `NugetPack/Content/<version>` with the assemblies and the matching `LICENSE-Autodesk.txt`.
+2. For a new AutoCAD release, map its target framework in `Build/Build.Properties.cs`.
+3. Open a pull request. CI packs every version.
 
-Installation:
+### Publish (maintainer)
 
-```text
-<PackageReference Include="Nice3point.Revit.Api.RevitAPIUI" Version="$(RevitVersion).*"/>
+Set the key in the `NugetApiKey` environment variable of your shell. Never write it in a file or on the command line.
+Pack
+first, then push the contents of `output` from the `master` branch. Versions that are already on nuget.org are skipped.
+
+```shell
+dotnet run --project Build/Build.csproj -- NuGetPush
 ```
 
-## RevitAPIIFC
+## License
 
-<p align="left">
-  <a href="https://www.nuget.org/packages/Nice3point.Revit.Api.RevitAPIIFC"><img src="https://img.shields.io/nuget/vpre/Nice3point.Revit.Api.RevitAPIIFC?style=for-the-badge"></a>
-  <a href="https://www.nuget.org/packages/Nice3point.Revit.Api.RevitAPIIFC"><img src="https://img.shields.io/nuget/dt/Nice3point.Revit.Api.RevitAPIIFC?style=for-the-badge"></a>
-</p>
-
-Installation:
-
-```text
-<PackageReference Include="Nice3point.Revit.Api.RevitAPIIFC" Version="$(RevitVersion).*"/>
-```
-
-nuke NugetPush --NugetApiKey oy2nr6r7bq5gdr4uafcqbdmwkazrsjqerf4nbjwciups6y
+[MIT](https://github.com/chuongmep/AcadAPI/blob/master/License.md) for the code in this repository. The Autodesk
+assemblies are under the
+[Autodesk ObjectARX license](https://github.com/chuongmep/AcadAPI/blob/master/THIRD-PARTY-NOTICES.md).

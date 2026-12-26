@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <TargetFramework>$(ProductFramework)</TargetFramework>
         <NoWarn>$(NoWarn);NU5128;NU5131</NoWarn>
@@ -8,21 +8,22 @@
     <PropertyGroup>
         <PackageType>Dependency</PackageType>
         <Authors>chuongmep</Authors>
-        <Description>Library for Autocad plugin development</Description>
+        <Description>$(LibraryName).dll reference assembly for AutoCAD $(PackVersion.Split('.')[0]) .NET plugin development. Unofficial package, not affiliated with Autodesk.</Description>
         <PackageTags>cad;api;autocad;autocad api;autodesk;cadapi</PackageTags>
         <RepositoryType>git</RepositoryType>
         <RepositoryUrl>https://github.com/chuongmep/AcadAPI</RepositoryUrl>
-        <PackageIcon>images\PackageIcon.png</PackageIcon>
-        <PackageLicenseFile>License.md</PackageLicenseFile>
+        <PackageProjectUrl>https://github.com/chuongmep/AcadAPI</PackageProjectUrl>
+        <PackageIcon>images/PackageIcon.png</PackageIcon>
+        <PackageReadmeFile>Readme.md</PackageReadmeFile>
+        <PackageLicenseFile>THIRD-PARTY-NOTICES.md</PackageLicenseFile>
     </PropertyGroup>
 
     <ItemGroup>
-        <None Include="..\.nuget\PackageIcon.png" Link="NuGet\PackageIcon.png" PackagePath="images\" Pack="true" />
+        <None Include="..\.nuget\PackageIcon.png" Link="NuGet\PackageIcon.png" PackagePath="images/" Pack="true" />
+        <None Include="..\Readme.md" Link="NuGet\Readme.md" PackagePath="" Pack="true" />
         <None Include="..\License.md" Link="NuGet\License.md" PackagePath="" Pack="true" />
-        <Content Include="Content\$(PackVersion)\$(LibraryName).dll" PackagePath="ref\$(ProductFramework)\" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <Folder Include="Content\2025.0.0\" />
+        <None Include="..\THIRD-PARTY-NOTICES.md" Link="NuGet\THIRD-PARTY-NOTICES.md" PackagePath="" Pack="true" />
+        <None Include="Content\$(PackVersion)\LICENSE-Autodesk.txt" PackagePath="" Pack="true" />
+        <Content Include="Content\$(PackVersion)\$(LibraryName).dll" PackagePath="ref/$(ProductFramework)/" />
     </ItemGroup>
 </Project>

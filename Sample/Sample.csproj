@@ -1,25 +1,21 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
-	<PropertyGroup>
-		<TargetFramework>net48</TargetFramework>
-		<UseWPF>true</UseWPF>
-		<UseWindowsForms>true</UseWindowsForms>
-		<ImplicitUsings>enable</ImplicitUsings>
-		<Nullable>disable</Nullable>
-		<PlatformTarget>x64</PlatformTarget>
-		<LangVersion>latest</LangVersion>
-		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
-	</PropertyGroup>
+    <PropertyGroup>
+        <!-- Override with: dotnet build -p:AutoCADVersion=2024 -->
+        <AutoCADVersion Condition="'$(AutoCADVersion)' == ''">2026</AutoCADVersion>
+        <TargetFramework>net48</TargetFramework>
+        <TargetFramework Condition="$(AutoCADVersion) &lt;= 2020">net47</TargetFramework>
+        <TargetFramework Condition="$(AutoCADVersion) &gt;= 2025">net8.0-windows</TargetFramework>
+        <TargetFramework Condition="$(AutoCADVersion) &gt;= 2027">net10.0-windows</TargetFramework>
+        <EnableWindowsTargeting>true</EnableWindowsTargeting>
+        <PlatformTarget>x64</PlatformTarget>
+        <LangVersion>latest</LangVersion>
+    </PropertyGroup>
 
-	<ItemGroup>
-	  <PackageReference Include="Chuongmep.Navis.Api.AdWindows" Version="2023.0.3" />
-	  <PackageReference Include="Chuongmep.Navis.Api.Autodesk.Navisworks.Api" Version="2023.0.3" />
-	  <PackageReference Include="Chuongmep.Navis.Api.Autodesk.Navisworks.Clash" Version="2023.0.3" />
-	  <PackageReference Include="Chuongmep.Navis.Api.Autodesk.Navisworks.ComApi" Version="2023.0.3" />
-	  <PackageReference Include="Chuongmep.Navis.Api.Autodesk.Navisworks.Takeoff" Version="2023.0.3" />
-	  <PackageReference Include="Chuongmep.Navis.Api.navisworks.gui.roamer" Version="2022.0.2" />
-	  <PackageReference Include="ModPlus.AutoCAD.API.2019" Version="1.0.0" />
-	</ItemGroup>
+    <ItemGroup>
+        <PackageReference Include="Chuongmep.Acad.Api.accoremgd" Version="$(AutoCADVersion).*" />
+        <PackageReference Include="Chuongmep.Acad.Api.acdbmgd" Version="$(AutoCADVersion).*" />
+        <PackageReference Include="Chuongmep.Acad.Api.acmgd" Version="$(AutoCADVersion).*" />
+    </ItemGroup>
 
 </Project>
