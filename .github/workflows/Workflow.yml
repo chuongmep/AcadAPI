@@ -3,17 +3,45 @@ name: Workflow
 on:
   push:
     branches:
-      - 'main'
+      - master
   pull_request:
     branches:
-      - '!main'
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  windows-latest:
-    name: windows-2022
-    runs-on: windows-2022
+  pack:
+    name: Pack all versions
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v1
-      - name: Run Nuke Build
-        run: ./.nuke/build.cmd --GitHubToken ${{ secrets.GITHUB_TOKEN }}
+        uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Build the build project
+        run: dotnet build Build/Build.csproj
+      - name: Pack every AutoCAD version
+        run: |
+          mkdir -p packages
+          for dir in NugetPack/Content/*/; do
+            dotnet run --project Build/Build.csproj --no-build -- --PackVersion "$(basename "$dir")" --skip PublishGitHubRelease
+            cp output/*.nupkg packages/
+          done
+      - name: Check that every assembly has a package
+        run: |
+          expected=$(find NugetPack/Content -name '*.dll' | wc -l)
+          actual=$(find packages -name '*.nupkg' | wc -l)
+          echo "Expected $expected packages, found $actual"
+          test "$expected" -eq "$actual"
+      - name: Upload packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuget-packages
+          path: packages/*.nupkg
+          if-no-files-found: error
+          retention-days: 7
