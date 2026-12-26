@@ -1,0 +1,85 @@
+# Publishes to nuget.org with Trusted Publishing, so no API key is stored.
+# The file name must match the "Workflow File" of the policy on nuget.org.
+name: Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Folder under NugetPack/Content to publish, or 'all'"
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  pack:
+    name: Pack
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Pack
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          available=$(ls NugetPack/Content)
+          if [ "$VERSION" = "all" ]; then
+            versions="$available"
+          elif grep -Fxq -- "$VERSION" <<< "$available"; then
+            versions="$VERSION"
+          else
+            echo "::error::Unknown version. Use 'all' or one of: $(echo $available)"
+            exit 1
+          fi
+          dotnet build Build/Build.csproj
+          mkdir -p packages
+          for version in $versions; do
+            dotnet run --project Build/Build.csproj --no-build -- --PackVersion "$version" --skip PublishGitHubRelease
+            cp output/*.nupkg packages/
+          done
+          ls packages
+      - name: Upload packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuget-packages
+          path: packages/*.nupkg
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish to nuget.org
+    needs: pack
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - name: Download packages
+        uses: actions/download-artifact@v4
+        with:
+          name: nuget-packages
+          path: packages
+      - name: Log in to nuget.org
+        id: login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: chuongmep
+      - name: Push packages
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: |
+          dotnet nuget push "packages/*.nupkg" \
+            --api-key "$NUGET_API_KEY" \
+            --source https://api.nuget.org/v3/index.json \
+            --skip-duplicate

@@ -64,13 +64,10 @@ dotnet run --project Build/Build.csproj -- --PackVersion 2027.0.0
 
 ### Publish (maintainer)
 
-Set the key in the `NugetApiKey` environment variable of your shell. Never write it in a file or on the command line.
-Pack
-first, then push the contents of `output` from the `master` branch. Versions that are already on nuget.org are skipped.
-
-```shell
-dotnet run --project Build/Build.csproj -- NuGetPush
-```
+Run the [Publish](https://github.com/chuongmep/AcadAPI/actions/workflows/publish.yml) workflow from `master` with a
+folder name such as `2027.0.0`, or `all`. It uses
+[Trusted Publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing), so no API key is needed. Versions
+that are already on nuget.org are skipped.
 
 ## License
 
